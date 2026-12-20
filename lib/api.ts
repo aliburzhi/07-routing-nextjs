@@ -1,4 +1,4 @@
-import type { NewNote, Note, NoteTag } from '../types/note.ts';
+import type { NewNote, Note } from '../types/note.ts';
 import api from '../api/axios/axios';
 
 export interface FetchNotesResponse {

@@ -1,9 +1,11 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
 import type { Note } from '@/types/note';
-import Modal from '@/components/Modal/Modal';
-import css from './NotePreview.module.css';
+import css from '@/app/@modal/(.)notes/[id]/NotePreview.module.css';
+
+const Modal = dynamic(() => import('@/components/Modal/Modal'), { ssr: false });
 
 type Props = {
   note: Note;
