@@ -1,4 +1,4 @@
-import type { NewNote, Note } from '../types/note.ts';
+import type { NewNote, Note, NoteTag } from '../types/note.ts';
 import api from '../api/axios/axios';
 
 export interface FetchNotesResponse {
@@ -6,12 +6,13 @@ export interface FetchNotesResponse {
   totalPages: number;
 }
 
-export async function fetchNotes(search: string, page: number | string) {
+export async function fetchNotes(search: string, page: number | string, tag?: string | undefined) {
   const response = await api.get<FetchNotesResponse>('/notes', {
     params: {
       search: search || '',
       page: page || 1,
       perPage: 12,
+      tag: tag,
     },
   });
 

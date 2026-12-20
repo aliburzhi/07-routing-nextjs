@@ -13,3 +13,5 @@ export interface NewNote {
   content: string;
   tag: NoteTag;
 }
+
+export const TAGS: NoteTag[] = ['Work', 'Personal', 'Meeting', 'Shopping', 'Todo'];

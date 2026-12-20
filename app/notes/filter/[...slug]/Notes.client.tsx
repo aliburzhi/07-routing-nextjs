@@ -1,5 +1,4 @@
 'use client';
-
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { createNote, deleteNote, fetchNotes } from '@/lib/api';
 import { useState } from 'react';
@@ -14,7 +13,11 @@ import Modal from '@/components/Modal/Modal';
 import NoteForm from '@/components/NoteForm/NoteForm';
 import Pagination from '@/components/Pagination/Pagination';
 
-const NotesClient = () => {
+interface NotesClientProps {
+  tag?: string;
+}
+
+const NotesClient = ({ tag }: NotesClientProps) => {
   const queryClient = useQueryClient();
 
   const [search, setSearch] = useState<string>('');
@@ -22,9 +25,9 @@ const NotesClient = () => {
   const [openModal, setOpenModal] = useState(false);
 
   const { data, isFetching } = useQuery({
-    queryKey: ['notes', search, currentPage],
+    queryKey: ['notes', search, currentPage, tag],
     queryFn: () => {
-      return fetchNotes(search, currentPage);
+      return fetchNotes(search, currentPage, tag);
     },
     placeholderData: keepPreviousData,
     refetchOnMount: false,
