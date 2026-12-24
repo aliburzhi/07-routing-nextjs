@@ -1,7 +1,7 @@
 import css from './page.module.css';
 
 const Loading = () => {
-  return <p className={css.loader}>Loading, wait please...</p>;
+  return <div className={css.loader}>Loading, please wait...</div>;
 };
 
 export default Loading;
