@@ -1,16 +1,27 @@
 import { fetchNoteById } from '@/lib/api';
-import NotePreview from './NotePreview.client';
+
+import { dehydrate, HydrationBoundary, QueryClient } from '@tanstack/react-query';
+import NotePreviewClient from '@/app/@modal/(.)notes/[id]/NotePreview.client';
 
 interface Props {
   params: Promise<{ id: string }>;
 }
 
-const Preview = async ({ params }: Props) => {
+const NotePreviewPage = async ({ params }: Props) => {
   const { id } = await params;
 
-  const note = await fetchNoteById(id);
+  const queryClient = new QueryClient();
 
-  return <NotePreview note={note} />;
+  await queryClient.query({
+    queryKey: ['note', id],
+    queryFn: () => fetchNoteById(id),
+  });
+
+  return (
+    <HydrationBoundary state={dehydrate(queryClient)}>
+      <NotePreviewClient />
+    </HydrationBoundary>
+  );
 };
 
-export default Preview;
+export default NotePreviewPage;
